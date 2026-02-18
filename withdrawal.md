@@ -1,4 +1,4 @@
-# FastBuka Withdrawal System — API Integration Guide
+# Choppaddi Withdrawal System — API Integration Guide
 
 This document describes how the withdrawal system is integrated, covering the **Transaction PIN** setup, **Bank Details** configuration, and the **Withdrawal** flow. The withdrawal system is already implemented in **vendor.fastbuka.com** and can be integrated into the **rider mobile app** (React Native) or other platforms.
 
