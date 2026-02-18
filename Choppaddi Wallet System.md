@@ -1,6 +1,6 @@
-# FastBuka Wallet System — API Integration Guide
+# Choppaddi Wallet System — API Integration Guide
 
-This document describes how the Stellar-based wallet system is integrated across FastBuka platforms, including flows for new users, admin-approved entities (riders/vendors), and instructions for integrating the wallet into the **rider mobile app** (React Native).
+This document describes how the Stellar-based wallet system is integrated across Choppaddi platforms, including flows for new users, admin-approved entities (riders/vendors), and instructions for integrating the wallet into the **rider mobile app** (React Native).
 
 ---
 
