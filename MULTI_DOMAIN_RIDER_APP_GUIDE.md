@@ -2,7 +2,7 @@
 
 This guide explains how to add **multi-domain support** to the Rider app so that **one build** can serve both **FastBuka** (e.g. rider.fastbuka.com) and **Choppaddi** (e.g. rider.choppaddi.com) with the correct branding, API URLs, and app name.
 
-The approach is based on what was implemented in **www.fastbuka.com** for the marketing/customer site. A developer can replicate the same pattern in the Rider (Vite) app.
+The approach is based on what was implemented in [www.fastbuka.com](https://github.com/fastbuka/www.fastbuka.com) repo. A developer can replicate the same pattern in the Rider (Vite) app.
 
 ---
 
@@ -36,7 +36,7 @@ All getters use the same pattern: **if Choppaddi → use `*_CHOPPADDI` env vars 
 - **FastBuka (default):**  
   `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_VENDOR_URL`, `NEXT_PUBLIC_SUPPORT_EMAIL`, `NEXT_PUBLIC_META_TITLE`, etc.
 - **Choppaddi (optional overrides):**  
-  `NEXT_PUBLIC_SITE_URL_CHOPPADDI`, `NEXT_PUBLIC_VENDOR_URL_CHOPPADDI`, `NEXT_PUBLIC_SUPPORT_EMAIL_CHOPPADDI`, `NEXT_PUBLIC_META_TITLE_CHOPPADDI`, `NEXT_PUBLIC_FAVICON_URL_CHOPPADDI`, etc.
+  `NEXT_PUBLIC_SITE_URL_CHOPPADDI`, `NEXT_PUBLIC_VENDOR_URL_CHOPPADDI`, `NEXT_PUBLIC_SUPPORT_EMAIL_CHOPPADDI`, `NEXT_PUBLIC_META_TITLE_CHOPPADDI`, etc.
 
 ### 2.3 Usage in the app
 
@@ -121,11 +121,10 @@ VITE_STORAGE_URL=https://storage.fastbuka.com
 
 | Env var (Choppaddi) | Purpose | Example |
 |---------------------|--------|--------|
-| `VITE_API_BASE_URL_CHOPPADDI` | API base for Choppaddi | `https://mainnet.choppaddi.com` or same API if shared |
-| `VITE_BACKEND_URL_CHOPPADDI` | Backend base for Choppaddi | Same as above if one backend serves both |
+| `VITE_API_BASE_URL_CHOPPADDI` | API base for Choppaddi | `https://mainnet.choppaddi.com` |
+| `VITE_BACKEND_URL_CHOPPADDI` | Backend base for Choppaddi | Same as above if one|
 | `VITE_APP_NAME_CHOPPADDI` | App name in header/splash | `Choppaddi Rider App` |
-| `VITE_BUCKET_URL_CHOPPADDI` | Optional different bucket | Choppaddi S3/bucket URL if needed |
-| `VITE_STORAGE_URL_CHOPPADDI` | Optional different storage | e.g. `https://storage.choppaddi.com` if needed |
+| `VITE_STORAGE_URL_CHOPPADDI` | `https://storage.choppaddi.com`|
 
 **Note:** If FastBuka and Choppaddi share the same API and storage, you can leave `VITE_API_BASE_URL_CHOPPADDI` / `VITE_BACKEND_URL_CHOPPADDI` unset and in code fall back to the same `VITE_API_BASE_URL` / `VITE_BACKEND_URL` when Choppaddi is detected but the _CHOPPADDI variant is missing. That way one build still works with a single backend.
 
