@@ -4,6 +4,15 @@ Guide for integrating **rider offline-sales deposits** into the Choppaddi rider 
 
 > **Scope:** Rider endpoints only. Admin/CMS pool balance, bank config, and withdrawals are out of scope for the mobile app.
 
+### Reference implementation (rider web app)
+
+| Item | URL |
+|------|-----|
+| Rider web app | https://rider.choppaddi.com |
+| Offline Sales page | https://rider.choppaddi.com/offline-sales |
+
+Use the live web flow as the UX/API reference while building the mobile screens.
+
 ---
 
 ## 1. What this feature does
@@ -15,7 +24,7 @@ Riders deposit cash collected offline into a **company offline-sales pool** via 
 | Where money goes | Company offline-sales pool (not the rider’s personal wallet) |
 | Payment method | Flutterwave virtual bank transfer |
 | Verify payment? | **No dedicated verify API** — poll deposit history |
-| Reference implementation | Rider web app (`rider.choppaddi.com` → Offline Sales) |
+| Reference implementation | [https://rider.choppaddi.com/offline-sales](https://rider.choppaddi.com/offline-sales) |
 
 ---
 
@@ -322,7 +331,12 @@ async function verifyPayment(txRef: string): Promise<boolean> {
 
 ## 10. Reference: rider web client
 
-Already live in `rider.choppaddi.com`:
+Already live at:
+
+- App: https://rider.choppaddi.com
+- Offline Sales: https://rider.choppaddi.com/offline-sales
+
+Client helpers:
 
 ```ts
 // POST /api/v1/rider-offline-sales/deposit/bank
@@ -332,12 +346,9 @@ offlineSalesAPI.depositBank(amount, 'NGN');
 offlineSalesAPI.getDeposits(page, limit);
 ```
 
-Files:
+Source files:
 
 - `rider.choppaddi.com/src/services/api.ts` → `offlineSalesAPI`
 - `rider.choppaddi.com/src/pages/OfflineSales.tsx` → full UX flow
 
 ---
-
-## 11. Admin endpoints (not for rider mobile)
-
