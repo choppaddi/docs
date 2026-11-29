@@ -1,0 +1,7 @@
+scenario,expected,outcome,passed,detail
+Insufficient balance (USDC),refused up front; balance unchanged,400 insufficient_balance: your USDC balance is too low for this amount,true,asked 6358.17 with 5358.1700000 USDC; balance after 5358.1700000
+Insufficient balance (NGNC),payment refused; order unpaid; balance unchanged,payment refused: 400: TRS_FAILED; order payment PENDING,true,569 × ₦200 against ₦112660.0000000; balance after ₦112660.0000000
+Failed transaction: destination does not exist,refused; no money moved,400 destination_not_found: that Stellar account does not exist,true,"fresh, unfunded account id"
+Failed transaction: destination has no USDC trustline,refused; no money moved,400 destination_no_usdc: that account has not been activated to receive USDC,true,funded GABASV… with Friendbot only
+"Network timeout, then retry with the same key",exactly one payment and one Stellar transaction,client cut off after 50 ms; retry 201; 1 on-chain payment(s) with this send's memo,true,payment d79d326b-ca75-45d4-a220-98f57b555a7d
+"Duplicate request (same key, at the same time)",one payment; the other answers with it or 'in progress',201 / 200; 1 payment id(s); 1 on-chain payment(s),true,acc02086-d53a-4fa7-9f89-d438f689fb74

@@ -107,8 +107,8 @@ Current (FastBuka) vars you have:
 ```env
 NIXPACKS_NODE_VERSION=22
 VITE_API_BASE_URL=https://mainnet.fastbuka.com
-VITE_API_PUBLIC=c75f8310-d320-4233-9c94-d4f47cdaad32
-VITE_API_SECRET=c75f8310-d320-4233-9c94-d4f47cdaad32
+VITE_API_PUBLIC=<rider app build key>
+VITE_API_SECRET=<rider app build key>
 VITE_APP_NAME=FastBuka Rider App
 VITE_APP_VERSION=1.0.0
 VITE_BACKEND_URL=https://mainnet.fastbuka.com

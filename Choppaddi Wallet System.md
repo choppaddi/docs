@@ -195,9 +195,9 @@ The `BuildGuard` uses build keys to determine the role. Each app has its own key
 
 | App | Role | Build Key (example) |
 |-----|------|---------------------|
-| www.fastbuka.com | USER | `ec356f83-6384-41e5-bcb9-4021c81e9d8c` |
-| vendor.fastbuka.com | VENDOR | `a4bb19ab-d886-482e-9f6d-abc91334efbe` |
-| rider.fastbuka.com | RIDER | `c75f8310-d320-4233-9c94-d4f47cdaad32` |
+| www.fastbuka.com | USER | `<customer app build key>` |
+| vendor.fastbuka.com | VENDOR | `<vendor app build key>` |
+| rider.fastbuka.com | RIDER | `<rider app build key>` |
 
 For activate-wallet:
 ```
@@ -285,7 +285,7 @@ type Asset = {
 
 ```env
 API_BASE_URL=https://mainnet.fastbuka.com 
-RIDER_API_KEY=cddd1453-4f24-498e-8172-422cd08492c2
+RIDER_API_KEY=<your rider API key>
 ```
 
 ### 2. API Client Setup
